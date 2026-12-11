@@ -1,1 +1,1 @@
-web: gunicorn portfolio.wsgi:application
+web: python manage.py migrate --noinput && gunicorn portfolio.wsgi:application

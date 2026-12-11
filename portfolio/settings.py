@@ -6,6 +6,7 @@ import os
 import sys
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
+from django.core.exceptions import ImproperlyConfigured
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -110,6 +111,12 @@ def database_config() -> dict:
     if not sqlite_path and persistent_dir:
         sqlite_path = str(Path(persistent_dir) / "db.sqlite3")
 
+    if env_bool("RENDER") and not sqlite_path:
+        raise ImproperlyConfigured(
+            "Configurez DATABASE_URL avec PostgreSQL ou DJANGO_DB_PATH sur un disque Render persistant. "
+            "SQLite sur le système de fichiers de l’application peut perdre les données au redémarrage."
+        )
+
     return {
         "default": {
             "ENGINE": "django.db.backends.sqlite3",
@@ -168,6 +175,10 @@ STORAGES = {
 }
 
 MEDIA_URL = "/media/"
+if env_bool("RENDER") and not (os.getenv("DJANGO_MEDIA_ROOT") or os.getenv("RENDER_DISK_PATH")):
+    raise ImproperlyConfigured(
+        "Configurez DJANGO_MEDIA_ROOT sur un disque Render persistant pour conserver les fichiers téléversés."
+    )
 MEDIA_ROOT = Path(
     os.getenv(
         "DJANGO_MEDIA_ROOT",
