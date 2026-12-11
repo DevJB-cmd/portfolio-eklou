@@ -150,4 +150,13 @@ admin.site.register(BlogCategory)
 admin.site.register(Testimonial)
 admin.site.register(Service)
 admin.site.register(SocialLink)
-admin.site.register(ContactMessage)
+
+
+@admin.register(ContactMessage)
+class ContactMessageAdmin(admin.ModelAdmin):
+    list_display = ("name", "email", "subject", "created_at")
+    list_display_links = ("name", "subject")
+    search_fields = ("name", "email", "subject", "message")
+    readonly_fields = ("created_at",)
+    date_hierarchy = "created_at"
+    ordering = ("-created_at",)

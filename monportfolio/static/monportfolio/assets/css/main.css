@@ -91,7 +91,7 @@ h6 {
 
 /* PHP Email Form Messages
 ------------------------------*/
-.php-email-form .error-message {
+.contact-form .error-message {
   display: none;
   background: #df1529;
   color: #ffffff;
@@ -101,7 +101,7 @@ h6 {
   font-weight: 600;
 }
 
-.php-email-form .sent-message {
+.contact-form .sent-message {
   display: none;
   color: #ffffff;
   background: #059652;
@@ -111,7 +111,7 @@ h6 {
   font-weight: 600;
 }
 
-.php-email-form .loading {
+.contact-form .loading {
   display: none;
   background: var(--surface-color);
   text-align: center;
@@ -119,7 +119,7 @@ h6 {
   margin-bottom: 24px;
 }
 
-.php-email-form .loading:before {
+.contact-form .loading:before {
   content: "";
   display: inline-block;
   border-radius: 50%;
@@ -2219,14 +2219,14 @@ section,
   color: var(--default-color);
 }
 
-.contact .php-email-form {
+.contact .contact-form {
   background: var(--surface-color);
   padding: 40px;
   border-radius: 10px;
   border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
 }
 
-.contact .php-email-form .form-control {
+.contact .contact-form .form-control {
   color: var(--default-color);
   background-color: var(--surface-color);
   border: 1px solid color-mix(in srgb, var(--default-color), transparent 80%);
@@ -2236,20 +2236,20 @@ section,
   transition: 0.3s;
 }
 
-.contact .php-email-form .form-control:focus {
+.contact .contact-form .form-control:focus {
   border-color: var(--accent-color);
   box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--accent-color), transparent 80%);
 }
 
-.contact .php-email-form .form-control::placeholder {
+.contact .contact-form .form-control::placeholder {
   color: color-mix(in srgb, var(--default-color), transparent 70%);
 }
 
-.contact .php-email-form textarea.form-control {
+.contact .contact-form textarea.form-control {
   min-height: 120px;
 }
 
-.contact .php-email-form button[type=submit] {
+.contact .contact-form button[type=submit] {
   background: var(--accent-color);
   color: var(--contrast-color);
   border: none;
@@ -2261,7 +2261,7 @@ section,
   transition: 0.3s;
 }
 
-.contact .php-email-form button[type=submit]:hover {
+.contact .contact-form button[type=submit]:hover {
   background: color-mix(in srgb, var(--accent-color), transparent 20%);
   transform: translateY(-2px);
 }
@@ -2285,7 +2285,7 @@ section,
     font-size: 16px;
   }
 
-  .contact .php-email-form {
+  .contact .contact-form {
     padding: 30px 20px;
   }
 }
@@ -4379,7 +4379,7 @@ body {
 .btn-primary,
 .btn-secondary,
 .btn-accent,
-.contact .php-email-form button[type=submit],
+.contact .contact-form button[type=submit],
 .portfolio-actions a,
 .scroll-top {
   position: relative;
@@ -4392,7 +4392,7 @@ body {
 .btn-primary:hover,
 .btn-secondary:hover,
 .btn-accent:hover,
-.contact .php-email-form button[type=submit]:hover,
+.contact .contact-form button[type=submit]:hover,
 .portfolio-actions a:hover,
 .scroll-top:hover {
   box-shadow: 0 10px 28px rgba(86, 216, 197, .2);
@@ -4403,14 +4403,14 @@ body {
 .btn-primary:active,
 .btn-secondary:active,
 .btn-accent:active,
-.contact .php-email-form button[type=submit]:active,
+.contact .contact-form button[type=submit]:active,
 .portfolio-actions a:active,
 .scroll-top:active {
   transform: translateY(0) scale(.97);
 }
 
-.contact .php-email-form input:focus,
-.contact .php-email-form textarea:focus,
+.contact .contact-form input:focus,
+.contact .contact-form textarea:focus,
 .contact input:focus,
 .contact textarea:focus {
   border-color: var(--accent-color);

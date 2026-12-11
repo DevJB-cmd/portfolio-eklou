@@ -146,9 +146,9 @@ def contact(request):
         form = ContactForm(request.POST)
         if form.is_valid():
             form.save()
-            messages.success(request, "Message envoye avec succes.")
+            messages.success(request, "Votre message a bien été envoyé. Merci pour votre prise de contact.")
             return redirect('home')
-        messages.error(request, "Le formulaire contient des erreurs.")
+        messages.error(request, "Certains champs sont incomplets ou invalides. Veuillez vérifier votre saisie.")
     else:
         form = ContactForm()
 
