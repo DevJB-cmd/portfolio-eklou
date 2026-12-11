@@ -16,11 +16,11 @@
     <nav id="navmenu" class="navmenu">
       <ul>
         <li><a href="#hero" class="active">Accueil</a></li>
-        <li><a href="#about">A propos</a></li>
-        <li><a href="#resume">Resume</a></li>
+        <li><a href="#about">À propos</a></li>
+        <li><a href="#resume">Parcours</a></li>
         <li><a href="#services">Services</a></li>
         <li><a href="#portfolio">Portfolio</a></li>
-        <li><a href="{% url 'events' %}">Evenements</a></li>
+        <li><a href="{% url 'events' %}">Événements</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
       <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
@@ -59,9 +59,9 @@
 
   <section id="about" class="about section">
     <div class="container section-title" data-aos="fade-up">
-      <span class="subtitle">A propos</span>
-      <h2>A propos de moi</h2>
-      <p>{% if profile %}{{ profile.bio|truncatewords:30 }}{% else %}Ajoutez votre biographie de profil dans l'administration Django pour afficher votre introduction ici.{% endif %}</p>
+      <span class="subtitle">À propos</span>
+      <h2>À propos de moi</h2>
+      <p>{% if profile %}{{ profile.bio|truncatewords:30 }}{% else %}Découvrez prochainement une présentation de mon parcours et de mon expertise.{% endif %}</p>
     </div>
 
     <div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -90,7 +90,7 @@
               </div>
               <div class="stat-item">
                 <h4>{{ years_experience }}+</h4>
-                <p>Years</p>
+                <p>Années d’expérience</p>
               </div>
               <div class="stat-item">
                 <h4>{{ certifications|length }}</h4>
@@ -100,7 +100,7 @@
 
             <div class="profile-actions">
               {% if profile and profile.cv %}
-                <a href="{{ profile.cv.url }}" class="btn-primary"><i class="bi bi-download"></i> Telecharger CV</a>
+                <a href="{{ profile.cv.url }}" class="btn-primary"><i class="bi bi-download"></i> Télécharger mon CV</a>
               {% endif %}
               <a href="#contact" class="btn-secondary"><i class="bi bi-envelope"></i> Contact</a>
             </div>
@@ -120,59 +120,59 @@
         <div class="col-lg-8" data-aos="fade-left" data-aos-delay="200">
           <div class="content-wrapper">
             <div class="bio-section">
-              <div class="section-tag">A propos</div>
-              <h2>Transformer des idees en realite numerique</h2>
-              <p>{% if profile %}{{ profile.bio }}{% else %}Ajoutez votre biographie complete dans l'administration Django pour alimenter cette section.{% endif %}</p>
+              <div class="section-tag">À propos</div>
+              <h2>Transformer des idées en réalité numérique</h2>
+              <p>{% if profile %}{{ profile.bio }}{% else %}Mon parcours et mes domaines d’expertise seront présentés ici prochainement.{% endif %}</p>
             </div>
 
             <div class="details-grid">
               <div class="detail-item" data-aos="fade-up" data-aos-delay="250">
                 <i class="bi bi-briefcase"></i>
                 <div class="detail-content">
-                  <span>Experience</span>
-                  <strong>{{ years_experience }}+ Years</strong>
+                  <span>Expérience</span>
+                  <strong>{{ years_experience }} ans</strong>
                 </div>
               </div>
               <div class="detail-item" data-aos="fade-up" data-aos-delay="300">
                 <i class="bi bi-mortarboard"></i>
                 <div class="detail-content">
-                  <span>Education</span>
-                  <strong>{% if educations %}{{ educations.0.degree }}{% else %}Ajouter dans l'administration{% endif %}</strong>
+                  <span>Formation</span>
+                  <strong>{% if educations %}{{ educations.0.degree }}{% else %}Parcours à découvrir prochainement{% endif %}</strong>
                 </div>
               </div>
               <div class="detail-item" data-aos="fade-up" data-aos-delay="350">
                 <i class="bi bi-geo-alt"></i>
                 <div class="detail-content">
-                  <span>Based In</span>
-                  <strong>{% if profile and profile.location %}{{ profile.location }}{% else %}Ajouter dans l'administration{% endif %}</strong>
+                  <span>Localisation</span>
+                  <strong>{% if profile and profile.location %}{{ profile.location }}{% else %}Non renseignée{% endif %}</strong>
                 </div>
               </div>
               <div class="detail-item" data-aos="fade-up" data-aos-delay="100">
                 <i class="bi bi-envelope"></i>
                 <div class="detail-content">
                   <span>Email</span>
-                  <strong>{% if profile %}{{ profile.email }}{% else %}Ajouter dans l'administration{% endif %}</strong>
+                  <strong>{% if profile %}{{ profile.email }}{% else %}Non renseigné{% endif %}</strong>
                 </div>
               </div>
               <div class="detail-item" data-aos="fade-up" data-aos-delay="150">
                 <i class="bi bi-phone"></i>
                 <div class="detail-content">
-                  <span>Phone</span>
-                  <strong>{% if profile and profile.phone %}{{ profile.phone }}{% else %}Ajouter dans l'administration{% endif %}</strong>
+                  <span>Téléphone</span>
+                  <strong>{% if profile and profile.phone %}{{ profile.phone }}{% else %}Non renseigné{% endif %}</strong>
                 </div>
               </div>
               <div class="detail-item" data-aos="fade-up" data-aos-delay="200">
                 <i class="bi bi-calendar-check"></i>
                 <div class="detail-content">
-                  <span>Availability</span>
+                  <span>Disponibilité</span>
                   <strong>Disponible</strong>
                 </div>
               </div>
             </div>
 
             <div class="skills-showcase" data-aos="fade-up" data-aos-delay="250">
-              <div class="section-tag">Competences cles</div>
-              <h3>Maitrise technique</h3>
+              <div class="section-tag">Compétences clés</div>
+              <h3>Expertise technique</h3>
               <div class="skills-list skills-animation">
                 {% for skill in skills %}
                   <div class="skill-item">
@@ -185,7 +185,7 @@
                     </div>
                   </div>
                 {% empty %}
-                  <p>Ajoutez vos competences dans l'administration Django.</p>
+                  <p>Mes compétences et domaines d’expertise seront présentés ici prochainement.</p>
                 {% endfor %}
               </div>
             </div>
@@ -197,9 +197,9 @@
 
   <section id="resume" class="resume section">
     <div class="container section-title" data-aos="fade-up">
-      <span class="subtitle">Resume</span>
-      <h2>Resume</h2>
-      <p>Votre experience professionnelle et votre formation depuis l'admin Django sont affichees ci-dessous.</p>
+      <span class="subtitle">Parcours</span>
+      <h2>Expérience et formation</h2>
+      <p>Découvrez les étapes marquantes de mon parcours professionnel et académique.</p>
     </div>
 
     <div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -208,7 +208,7 @@
           <div class="experience-section">
             <div class="section-header" data-aos="fade-right" data-aos-delay="200">
               <div class="header-content">
-                <span class="section-badge">Experience</span>
+                <span class="section-badge">Expérience</span>
                 <h2>Parcours professionnel</h2>
               </div>
             </div>
@@ -227,7 +227,7 @@
                   </div>
                 </div>
               {% empty %}
-                <p>Ajoutez vos experiences dans l'administration Django.</p>
+                <p>Mon parcours professionnel sera présenté ici prochainement.</p>
               {% endfor %}
             </div>
           </div>
@@ -248,7 +248,7 @@
                     <div class="timeline-marker"><i class="bi bi-mortarboard-fill"></i></div>
                     <div class="timeline-content">
                       <div class="education-meta">
-                        <span class="year-range">{{ education.start_year }} - {% if education.end_year %}{{ education.end_year }}{% else %}Aujourd'hui{% endif %}</span>
+                  <span class="year-range">{{ education.start_year }} - {% if education.end_year %}{{ education.end_year }}{% else %}Aujourd’hui{% endif %}</span>
                         <span class="degree-level">{{ education.degree }}</span>
                       </div>
                       <h4>{{ education.field_of_study }}</h4>
@@ -256,7 +256,7 @@
                     </div>
                   </div>
                 {% empty %}
-                  <p>Ajoutez votre parcours de formation dans l'administration Django.</p>
+                  <p>Mon parcours de formation sera présenté ici prochainement.</p>
                 {% endfor %}
 
                 {% if certifications %}
@@ -265,9 +265,9 @@
                     <div class="timeline-content">
                       <div class="education-meta">
                         <span class="year-range">Certifications</span>
-                        <span class="degree-level">Professional</span>
+                        <span class="degree-level">Professionnelles</span>
                       </div>
-                      <h4>Professional Certifications</h4>
+                      <h4>Certifications professionnelles</h4>
                       <div class="certifications-list">
                         {% for cert in certifications %}
                           <div class="cert-item">
@@ -291,7 +291,7 @@
     <div class="container section-title" data-aos="fade-up">
       <span class="subtitle">Services</span>
       <h2>Services</h2>
-      <p>Services geres depuis l'administration Django.</p>
+      <p>Des solutions adaptées à vos besoins et à vos projets.</p>
     </div>
     <div class="container" data-aos="fade-up" data-aos-delay="100">
       <div class="row gy-4">
@@ -305,7 +305,7 @@
             </div>
           </div>
         {% empty %}
-          <p>Ajoutez des services dans l'administration Django.</p>
+          <p>Les services proposés seront détaillés ici prochainement.</p>
         {% endfor %}
       </div>
     </div>
@@ -315,7 +315,7 @@
     <div class="container section-title" data-aos="fade-up">
       <span class="subtitle">Portfolio</span>
       <h2>Portfolio</h2>
-      <p>Les projets se chargent automatiquement depuis l'administration Django.</p>
+      <p>Découvrez une sélection de projets et de réalisations.</p>
     </div>
     <div class="container" data-aos="fade-up" data-aos-delay="100">
       <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
@@ -362,7 +362,7 @@
               </div>
             </div>
           {% empty %}
-            <p>Ajoutez des projets dans l'administration Django.</p>
+            <p>De nouveaux projets seront présentés ici prochainement.</p>
           {% endfor %}
         </div>
       </div>
@@ -392,22 +392,22 @@
           <div class="info-item">
             <div class="icon-wrapper"><i class="bi bi-geo-alt"></i></div>
             <div>
-              <h3>Address</h3>
-              <p>{% if profile and profile.location %}{{ profile.location }}{% else %}Ajoutez l'adresse dans l'administration{% endif %}</p>
+              <h3>Adresse</h3>
+              <p>{% if profile and profile.location %}{{ profile.location }}{% else %}Non renseignée{% endif %}</p>
             </div>
           </div>
           <div class="info-item">
             <div class="icon-wrapper"><i class="bi bi-telephone"></i></div>
             <div>
-              <h3>Call Me</h3>
-              <p>{% if profile and profile.phone %}{{ profile.phone }}{% else %}Ajoutez le telephone dans l'administration{% endif %}</p>
+              <h3>Téléphone</h3>
+              <p>{% if profile and profile.phone %}{{ profile.phone }}{% else %}Non renseigné{% endif %}</p>
             </div>
           </div>
           <div class="info-item">
             <div class="icon-wrapper"><i class="bi bi-envelope"></i></div>
             <div>
-              <h3>Email Me</h3>
-              <p>{% if profile %}{{ profile.email }}{% else %}Ajoutez l'email dans l'administration{% endif %}</p>
+              <h3>Adresse e-mail</h3>
+              <p>{% if profile %}{{ profile.email }}{% else %}Non renseignée{% endif %}</p>
             </div>
           </div>
         </div>
@@ -423,10 +423,10 @@
                 <input type="email" class="form-control" name="email" placeholder="Votre email" required>
               </div>
               <div class="col-md-12">
-                <input type="text" class="form-control" name="subject" placeholder="Subject" required>
+                <input type="text" class="form-control" name="subject" placeholder="Objet de votre message" required>
               </div>
               <div class="col-md-12">
-                <textarea class="form-control" name="message" rows="6" placeholder="Message" required></textarea>
+                <textarea class="form-control" name="message" rows="6" placeholder="Votre message" required></textarea>
               </div>
               <div class="col-md-12 text-center">
                   <button type="submit">Envoyer le message</button>
@@ -449,7 +449,7 @@
           {% endif %}
           <span class="sitename">{% if profile %}{{ profile.full_name }}{% else %}Portfolio{% endif %}</span>
         </a>
-        <p>{% if profile %}{{ profile.bio|truncatewords:25 }}{% else %}Description de portfolio geree depuis votre bio dans l'administration.{% endif %}</p>
+        <p>{% if profile %}{{ profile.bio|truncatewords:25 }}{% else %}Présentation et réalisations seront disponibles prochainement.{% endif %}</p>
         <div class="social-links d-flex mt-4">
           {% for link in social_links|slice:":4" %}
             {% with platform=link.platform|lower %}
@@ -465,10 +465,10 @@
         <h4>Liens utiles</h4>
         <ul>
           <li><a href="#hero">Accueil</a></li>
-          <li><a href="#about">A propos</a></li>
+          <li><a href="#about">À propos</a></li>
           <li><a href="#services">Services</a></li>
           <li><a href="#portfolio">Portfolio</a></li>
-          <li><a href="{% url 'events' %}">Evenements</a></li>
+          <li><a href="{% url 'events' %}">Événements</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </div>
@@ -479,22 +479,22 @@
           {% for service in services|slice:":5" %}
             <li><a href="#services">{{ service.title }}</a></li>
           {% empty %}
-            <li><a href="#services">Ajoutez des services dans l'administration</a></li>
+            <li><a href="#services">Services à découvrir prochainement</a></li>
           {% endfor %}
         </ul>
       </div>
 
       <div class="col-lg-3 col-md-12 footer-contact text-center text-md-start">
         <h4>Contact</h4>
-        <p>{% if profile and profile.location %}{{ profile.location }}{% else %}Ajoutez l'adresse dans l'administration{% endif %}</p>
-        <p class="mt-4"><strong>Telephone:</strong> <span>{% if profile and profile.phone %}{{ profile.phone }}{% else %}Ajoutez le telephone dans l'administration{% endif %}</span></p>
-        <p><strong>Email:</strong> <span>{% if profile %}{{ profile.email }}{% else %}Ajoutez l'email dans l'administration{% endif %}</span></p>
+        <p>{% if profile and profile.location %}{{ profile.location }}{% else %}Adresse non renseignée{% endif %}</p>
+        <p class="mt-4"><strong>Téléphone :</strong> <span>{% if profile and profile.phone %}{{ profile.phone }}{% else %}Non renseigné{% endif %}</span></p>
+        <p><strong>E-mail :</strong> <span>{% if profile %}{{ profile.email }}{% else %}Non renseignée{% endif %}</span></p>
       </div>
     </div>
   </div>
 
   <div class="container copyright text-center mt-4">
-    <p>&copy; <span>Copyright</span> <strong class="px-1 sitename">{% if profile %}{{ profile.full_name }}{% else %}Portfolio{% endif %}</strong> <span>Tous droits reserves</span></p>
+    <p>&copy; <span>Droits d’auteur</span> <strong class="px-1 sitename">{% if profile %}{{ profile.full_name }}{% else %}Portfolio{% endif %}</strong> <span>Tous droits réservés</span></p>
   </div>
 </footer>
 

@@ -4239,3 +4239,264 @@ section,
 .starter-section {
   /* Add your styles here */
 }
+
+/*--------------------------------------------------------------
+# Portfolio polish: cohesive color, depth and interaction states
+--------------------------------------------------------------*/
+:root {
+  --background-color: #08111f;
+  --surface-color: #101d2e;
+  --heading-color: #f4f8fc;
+  --default-color: #c2cede;
+  --accent-color: #56d8c5;
+  --nav-color: #d4deea;
+  --nav-hover-color: #75efdc;
+  --nav-mobile-background-color: #0d1929;
+  --nav-dropdown-background-color: #0d1929;
+  --nav-dropdown-color: #d4deea;
+  --nav-dropdown-hover-color: #75efdc;
+  --portfolio-ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+html {
+  scroll-padding-top: 92px;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse at 12% 8%, rgba(48, 120, 137, .12), transparent 32rem),
+    radial-gradient(ellipse at 88% 34%, rgba(38, 88, 132, .10), transparent 36rem);
+  background-attachment: fixed;
+}
+
+::selection {
+  color: #06131b;
+  background: rgba(86, 216, 197, .78);
+}
+
+.header.fixed-top {
+  transition: background-color .45s var(--portfolio-ease), box-shadow .45s var(--portfolio-ease), backdrop-filter .45s var(--portfolio-ease);
+}
+
+.scrolled .header.fixed-top {
+  background: rgba(8, 17, 31, .84);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .22);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.header .logo,
+.header .logo img,
+.navmenu a,
+.footer a {
+  transition: color .3s ease, transform .35s var(--portfolio-ease), opacity .3s ease;
+}
+
+.header .logo:hover {
+  transform: translateY(-1px);
+}
+
+.navmenu a {
+  position: relative;
+}
+
+.navmenu a::after {
+  position: absolute;
+  right: 0;
+  bottom: -5px;
+  left: 0;
+  height: 2px;
+  content: "";
+  background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform .35s var(--portfolio-ease);
+}
+
+.navmenu a:hover::after,
+.navmenu a.active::after {
+  transform: scaleX(1);
+}
+
+.section-title h2,
+.about .content-wrapper .bio-section h2,
+.hero h2 {
+  text-wrap: balance;
+}
+
+.section-title .subtitle,
+.section-tag,
+.section-badge {
+  letter-spacing: .14em;
+}
+
+.about .profile-card,
+.about .content-wrapper,
+.resume .exp-card,
+.resume .timeline-content,
+.services .service-item,
+.portfolio .portfolio-card,
+.contact .info-item,
+.blog .mb-4 {
+  border: 1px solid rgba(193, 216, 237, .09);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .16);
+}
+
+.about .profile-card,
+.about .content-wrapper,
+.resume .exp-card,
+.resume .timeline-content,
+.services .service-item,
+.portfolio .portfolio-card,
+.contact .info-item,
+.blog .mb-4 {
+  transition: transform .5s var(--portfolio-ease), border-color .4s ease, box-shadow .5s var(--portfolio-ease), background-color .4s ease;
+}
+
+.about .profile-card:hover,
+.about .content-wrapper:hover,
+.resume .exp-card:hover,
+.resume .timeline-content:hover,
+.services .service-item:hover,
+.portfolio .portfolio-card:hover,
+.contact .info-item:hover,
+.blog .mb-4:hover {
+  border-color: rgba(86, 216, 197, .34);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, .26), 0 0 35px rgba(86, 216, 197, .06);
+  transform: translateY(-6px);
+}
+
+.portfolio .portfolio-card .portfolio-image-container img {
+  transition: transform .85s var(--portfolio-ease), filter .6s ease;
+}
+
+.portfolio .portfolio-card:hover .portfolio-image-container img {
+  filter: saturate(1.08);
+  transform: scale(1.055);
+}
+
+.btn-getstarted,
+.btn-primary,
+.btn-secondary,
+.btn-accent,
+.contact .php-email-form button[type=submit],
+.portfolio-actions a,
+.scroll-top {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform .3s var(--portfolio-ease), box-shadow .35s ease, background-color .3s ease, color .3s ease;
+}
+
+.btn-getstarted:hover,
+.btn-primary:hover,
+.btn-secondary:hover,
+.btn-accent:hover,
+.contact .php-email-form button[type=submit]:hover,
+.portfolio-actions a:hover,
+.scroll-top:hover {
+  box-shadow: 0 10px 28px rgba(86, 216, 197, .2);
+  transform: translateY(-3px);
+}
+
+.btn-getstarted:active,
+.btn-primary:active,
+.btn-secondary:active,
+.btn-accent:active,
+.contact .php-email-form button[type=submit]:active,
+.portfolio-actions a:active,
+.scroll-top:active {
+  transform: translateY(0) scale(.97);
+}
+
+.contact .php-email-form input:focus,
+.contact .php-email-form textarea:focus,
+.contact input:focus,
+.contact textarea:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 4px rgba(86, 216, 197, .12);
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+.portfolio-filters li {
+  transition: color .25s ease, background-color .3s ease, transform .3s var(--portfolio-ease), box-shadow .3s ease;
+}
+
+.portfolio-filters li:active {
+  transform: scale(.95);
+}
+
+.portfolio-scroll-progress {
+  position: fixed;
+  z-index: 9999;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 3px;
+  pointer-events: none;
+  background: linear-gradient(90deg, #56d8c5 0%, #78c9fa 52%, #b5a1ff 100%);
+  box-shadow: 0 0 14px rgba(86, 216, 197, .45);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .8s var(--portfolio-ease), transform .8s var(--portfolio-ease);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tap-ripple {
+  position: absolute;
+  z-index: -1;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .36);
+  transform: translate(-50%, -50%) scale(0);
+  animation: tap-ripple .65s ease-out forwards;
+}
+
+@keyframes tap-ripple {
+  to { opacity: 0; transform: translate(-50%, -50%) scale(22); }
+}
+
+@media (hover: none) {
+  .about .profile-card:hover,
+  .about .content-wrapper:hover,
+  .resume .exp-card:hover,
+  .resume .timeline-content:hover,
+  .services .service-item:hover,
+  .portfolio .portfolio-card:hover,
+  .contact .info-item:hover,
+  .blog .mb-4:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 767px) {
+  body {
+    background-attachment: scroll;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

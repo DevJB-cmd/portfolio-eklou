@@ -206,7 +206,7 @@ class Event(models.Model):
         ("meeting", "Rencontre"),
         ("outing", "Sortie"),
         ("challenge", "Challenge"),
-        ("competition", "Competition"),
+        ("competition", "Compétition"),
         ("other", "Autre"),
     ]
 

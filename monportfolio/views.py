@@ -44,7 +44,7 @@ def home(request):
     if not typed_items:
         typed_items = ", ".join(list(skills.values_list('name', flat=True)[:4]))
     if not typed_items:
-        typed_items = "Designer, Developpeur, Freelancer"
+        typed_items = "Designer, Développeur, Travailleur indépendant"
 
     years_experience = 0
     if experiences:
@@ -54,8 +54,8 @@ def home(request):
     portfolio_categories = []
     for project in projects:
         tech_names = [tech.name for tech in project.technologies.all()]
-        primary = tech_names[0] if tech_names else "Work"
-        category_slug = slugify(primary) or "work"
+        primary = tech_names[0] if tech_names else "Réalisation"
+        category_slug = slugify(primary) or "realisation"
         project.filter_class = f"filter-{category_slug}"
         project.display_category = primary
         project.tags = tech_names[:2]

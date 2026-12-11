@@ -5,6 +5,7 @@ Django settings for portfolio project.
 import os
 import sys
 from pathlib import Path
+from urllib.parse import parse_qs, unquote, urlparse
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -80,12 +81,47 @@ TEMPLATES = [
 WSGI_APPLICATION = "portfolio.wsgi.application"
 
 
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+def database_config() -> dict:
+    """Use Render PostgreSQL when configured, or SQLite on a persistent disk."""
+    database_url = os.getenv("DATABASE_URL", "").strip()
+    if database_url:
+        parsed = urlparse(database_url)
+        if parsed.scheme not in {"postgres", "postgresql", "postgresql+psycopg"}:
+            raise ValueError("DATABASE_URL must use a PostgreSQL URL")
+
+        query = parse_qs(parsed.query)
+        options = {}
+        if query.get("sslmode"):
+            options["sslmode"] = query["sslmode"][0]
+
+        return {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": unquote(parsed.path.lstrip("/")),
+            "USER": unquote(parsed.username or ""),
+            "PASSWORD": unquote(parsed.password or ""),
+            "HOST": parsed.hostname or "",
+            "PORT": parsed.port or "",
+            "OPTIONS": options,
+        }
+
+    # Render's mounted disk path is persistent across deploys and restarts.
+    persistent_dir = os.getenv("RENDER_DISK_PATH")
+    sqlite_path = os.getenv("DJANGO_DB_PATH")
+    if not sqlite_path and persistent_dir:
+        sqlite_path = str(Path(persistent_dir) / "db.sqlite3")
+
+    return {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": sqlite_path or BASE_DIR / "db.sqlite3",
+        }
     }
-}
+
+
+if os.getenv("DATABASE_URL", "").strip():
+    DATABASES = {"default": database_config()}
+else:
+    DATABASES = database_config()
 
 
 AUTH_PASSWORD_VALIDATORS = [
@@ -132,7 +168,13 @@ STORAGES = {
 }
 
 MEDIA_URL = "/media/"
-MEDIA_ROOT = Path(os.getenv("DJANGO_MEDIA_ROOT", str(BASE_DIR / "media")))
+MEDIA_ROOT = Path(
+    os.getenv(
+        "DJANGO_MEDIA_ROOT",
+        str(Path(os.getenv("RENDER_DISK_PATH", str(BASE_DIR))) / "media"),
+    )
+)
+MEDIA_ROOT.mkdir(parents=True, exist_ok=True)
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
